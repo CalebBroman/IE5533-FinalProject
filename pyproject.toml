@@ -1,0 +1,27 @@
+[project]
+authors = [{name = "CalebBroman", email = "caleb.broman@gmail.com"}]
+dependencies = []
+name = "IE5533-FinalProject"
+requires-python = ">= 3.11"
+version = "0.1.0"
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+
+[tool.pixi.pypi-dependencies]
+ie5533_finalproject = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+
+[tool.pixi.dependencies]
+numpy = ">=2.5.4,<3"
+pandas = ">=3.1.0,<4"
+matplotlib = ">=3.11.2,<4"
+marimo = ">=0.25.1,<0.26"
+statsmodels = ">=0.15.0,<0.16"
+scikit-learn = ">=1.9.1,<2"

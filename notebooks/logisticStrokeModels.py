@@ -71,6 +71,8 @@ def _(Xtrain, logitModelFull, np, sklearn, ytrain):
 
 @app.cell
 def _():
+    #ROC curve
+
     return
 
 

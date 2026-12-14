@@ -43,7 +43,7 @@ def _(features, sklearn, strokeData):
 
     ytest = testStrokes["stroke"]
     Xtest = testStrokes[features]
-    return Xtest, Xtrain, trainStrokes, ytest, ytrain
+    return Xtest, trainStrokes, ytest
 
 
 @app.cell
@@ -54,30 +54,6 @@ def _(smf, trainStrokes):
     logitModelFull = smf.logit(formula=formula_all, data=trainStrokes).fit()
     print(logitModelFull.summary())
     return (logitModelFull,)
-
-
-@app.cell
-def _(Xtrain, logitModelFull, np, sklearn, ytrain):
-    #logistic model confusion matrix with training data
-    trainStrokePred = logitModelFull.predict(Xtrain)
-
-    n = 4088
-    bestacc = 0
-    bestthre = 0
-
-    for i in np.arange(0,1.01,0.01):
-        confmat = sklearn.metrics.confusion_matrix(ytrain, trainStrokePred >= i)
-        accuracy = (confmat[0,0] + confmat[1,1])/n
-        if accuracy > bestacc:
-            bestacc = accuracy
-            bestthre = i
-            bestconfmat = confmat
-
-
-    print(bestacc)
-    print(bestthre)
-    print(bestconfmat)
-    return
 
 
 @app.cell
@@ -124,15 +100,12 @@ def _(np, sklearn, testStrokePred, ytest):
 
 @app.cell
 def _():
+    #recall/precision calculations
+
     r = 42/(42+247)
     p = 42/(42+8)
 
     2/(1/p + 1/r)
-    return
-
-
-@app.cell
-def _():
     return
 
 

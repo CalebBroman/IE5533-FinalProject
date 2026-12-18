@@ -11,7 +11,7 @@ requires = ["hatchling"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["osx-arm64", "win-64"]
+platforms = ["osx-arm64", "win-64", "linux-64"]
 
 [tool.pixi.pypi-dependencies]
 ie5533_finalproject = { path = ".", editable = true }
